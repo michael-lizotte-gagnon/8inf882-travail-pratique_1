@@ -1,0 +1,2 @@
+# Hydra v9.5 run at 2026-11-30 21:18:27 on linux-target ssh (hydra -L user.txt -P pass.txt -f -t 10 -o results.txt linux-target ssh)
+[22][ssh] host: linux-target   login: lab   password: baseball

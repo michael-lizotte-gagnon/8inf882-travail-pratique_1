@@ -1,0 +1,38 @@
+- tactic: credential-access
+  technique_name: 'Account Discovery: Local Account'
+  technique_id: T1110.001
+  name: SSH Brute Force
+  description: Uses Hydra with a predefined user/pass wordlist to find credentials
+    on a target server
+  executors:
+  - name: sh
+    platform: linux
+    command: ./brute-force.sh
+    code: null
+    language: null
+    build_target: null
+    payloads:
+    - brute-force.sh
+    uploads: []
+    timeout: 120
+    parsers:
+    - module: plugins.stockpile.app.parsers.hydra
+      parserconfigs:
+      - source: host.user.name
+        edge: has_password
+        target: host.user.password
+        custom_parser_vals: {}
+    cleanup: []
+    variations: []
+    additional_info: {}
+  requirements: []
+  privilege: ''
+  repeatable: true
+  buckets:
+  - credential-access
+  additional_info: {}
+  access: {}
+  singleton: false
+  plugin: ''
+  delete_payload: true
+  id: 4edf8411-cd28-4eb2-bbe4-a3cb3d3d1e7a

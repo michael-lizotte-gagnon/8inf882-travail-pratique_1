@@ -52,23 +52,80 @@ podman compose exec linux-red tail -f /home/lab/sandcat.log
 
 Only deploy agents to the lab.
 
-## Export/Import abilities and adversaries
-Files are stored in the caldera machine at `/usr/src/app/data/abilities` and `/usr/src/app/data/adversaries`\
-To quick export current setup:
+## Parse Hydra credentials
+
+After changing the Caldera mount, recreate Caldera with
+`podman compose up -d --no-deps caldera`. This interrupts active operations.
+In the SSH Brute Force ability's Linux `sh` executor, add a parser:
+
+| Field | Value |
+| --- | --- |
+| Parser Module | `plugins.stockpile.app.parsers.hydra` |
+| Output Source | `host.user.name` |
+| Output Edge | `has_password` |
+| Output Target | `host.user.password` |
+
+Set the executor timeout long enough for Hydra to finish. The parser also
+produces `target.ssh.host` linked to the username by `has_user`. Only the
+first Hydra result, verified by SSH, is parsed. In a later ability, reference
+`#{target.ssh.host}`, `#{host.user.name}`, and `#{host.user.password}` and add
+two `plugins.stockpile.app.requirements.basic` requirements:
+
+| Source | Edge | Target |
+| --- | --- | --- |
+| `target.ssh.host` | `has_user` | `host.user.name` |
+| `host.user.name` | `has_password` | `host.user.password` |
+
+This mapping is intended for one target: identical usernames on different
+hosts cannot uniquely associate passwords with hosts. These facts and the
+ability output contain the password; treat operation results as sensitive.
+
+## Export and import Caldera scenarios
+
+Export the custom scenario data, payloads, and operation settings:
 
 ```powershell
-New-Item -ItemType Directory .\caldera-export # Creates the actual local export
-podman compose cp caldera:/usr/src/app/data/abilities .\caldera-export\ # Exports abilities
-podman compose cp caldera:/usr/src/app/data/adversaries .\caldera-export\ # Exports adversaries
+.\manager\export-configurations.ps1
 ```
 
-Then to import them locally with a pre-scaffolded setup:
+Import the latest snapshot, or specify a snapshot folder name:
 
 ```powershell
-podman compose cp .\caldera-export\abilities caldera:/usr/src/app/data/
-podman compose cp .\caldera-export\adversaries caldera:/usr/src/app/data/
-podman compose restart caldera
+.\manager\import-configurations.ps1
+.\manager\import-configurations.ps1 -Snapshot 20261130-154839-5dc261a0
 ```
+
+Caldera must be running. Import merges files, overwrites matching names, and
+restarts Caldera, interrupting active operations. Payloads are restored to
+the host's `manager\payloads` directory, which Caldera mounts read-only.
+Operation settings are recreated as new paused operations; importing again
+creates additional copies. Existing snapshots without `operations.json`
+restore scenario files only. Snapshots do not include plugin files, server
+credentials, or operation history. Fact sources and payloads can contain
+sensitive data; exports are ignored by Git.
+
+To copy the latest export into the Git-trackable `manager\baseline` directory,
+or promote a specific snapshot:
+
+```powershell
+.\manager\promote-configuration.ps1
+.\manager\promote-configuration.ps1 -Snapshot 20261130-154839-5dc261a0 -Force
+```
+
+`-Force` replaces the existing baseline, including local changes and files
+absent from the selected snapshot. Promotion copies the complete export
+without sanitizing it, and records empty categories so they survive a Git
+checkout. **Review every file for passwords and other sensitive
+data before staging or committing it.** The script does not stage or commit.
+
+Restore a committed baseline with:
+
+```powershell
+.\manager\import-configurations.ps1 -Baseline
+```
+
+This uses the same merge, restart, and operation-template behavior as snapshot
+imports.
 
 ## Check enrollment and alerts
 

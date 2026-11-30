@@ -8,6 +8,8 @@ services:
       - "127.0.0.1:8888:8888"
     volumes:
       - ./caldera-start.py:/range/caldera-start.py:ro
+      - ./manager/payloads:/usr/src/app/data/payloads:ro
+      - ./manager/parsers/hydra.py:/usr/src/app/plugins/stockpile/app/parsers/hydra.py:ro
       - caldera-state:/range/state
       - caldera-data:/usr/src/app/data
     networks:
@@ -33,8 +35,10 @@ services:
       - caldera
     networks:
       - range
+    volumes:
+      - ./red/hydra:/opt/hydra
     post_start:
-      - command: ["sh", "-c", "/usr/local/bin/agent-start > /home/lab/sandcat.log 2>&1 &"]
+      - command: ["sh", "-c", "cd /home/lab && /usr/local/bin/agent-start > /home/lab/sandcat.log 2>&1 &"]
         user: lab
 
   linux-target:

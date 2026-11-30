@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Tp2-Simulation",
+    "group": "red",
+    "jitter": "2/8",
+    "autonomous": 0,
+    "obfuscator": "plain-text",
+    "auto_close": false,
+    "visibility": 51,
+    "use_learning_parsers": true,
+    "adversary": {
+      "adversary_id": "f29c8373-c133-44b1-8bd8-427a0a45b15c"
+    },
+    "planner": {
+      "id": "aaa7c857-37a0-4c4a-85f7-4e9f7f30e31a"
+    },
+    "source": {
+      "id": "ed32b9c3-9593-4c33-b0db-e2007315096b"
+    }
+  }
+]
