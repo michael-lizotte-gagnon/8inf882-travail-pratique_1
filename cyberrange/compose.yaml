@@ -1,0 +1,62 @@
+services:
+  caldera:
+    build:
+      context: ./vendor/caldera
+      dockerfile: ../../caldera.Dockerfile
+    entrypoint: ["python3", "/range/caldera-start.py"]
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - ./caldera-start.py:/range/caldera-start.py:ro
+      - caldera-state:/range/state
+      - caldera-data:/usr/src/app/data
+    networks:
+      - range
+
+  wazuh-manager:
+    build: ./manager
+    hostname: wazuh-manager
+    volumes:
+      - wazuh-etc:/var/ossec/etc
+      - wazuh-logs:/var/ossec/logs
+      - wazuh-queue:/var/ossec/queue
+      - ./manager/ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
+    networks:
+      - range
+
+  linux-red:
+    build: ./red
+    hostname: linux-red
+    environment:
+      LAB_SSH_RED_PASSWORD: ${LAB_SSH_RED_PASSWORD:?Set LAB_SSH_RED_PASSWORD in cyberrange/.env}
+    depends_on:
+      - caldera
+    networks:
+      - range
+    post_start:
+      - command: ["sh", "-c", "/usr/local/bin/agent-start > /home/lab/sandcat.log 2>&1 &"]
+        user: lab
+
+  linux-target:
+    build: ./target
+    hostname: linux-target
+    environment:
+      LAB_SSH_PASSWORD: ${LAB_SSH_PASSWORD:?Set LAB_SSH_PASSWORD in cyberrange/.env}
+    depends_on:
+      - wazuh-manager
+    volumes:
+      - agent-etc:/var/ossec/etc
+    networks:
+      - range
+
+networks:
+  range:
+    internal: true
+
+volumes:
+  caldera-state:
+  caldera-data:
+  wazuh-etc:
+  wazuh-logs:
+  wazuh-queue:
+  agent-etc:
