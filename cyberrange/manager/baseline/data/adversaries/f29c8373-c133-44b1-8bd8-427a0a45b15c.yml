@@ -1,0 +1,8 @@
+name: Tp2-Local-Simulator
+description: This adversary simulates the VCDB incident "01468660-8ea4-11e8-8003-e3ff5269fee2".
+  It brute forces an SSH login (instead of RDP) and deploys a limited scope ransomware
+  on the targeted machine
+atomic_ordering:
+- 4edf8411-cd28-4eb2-bbe4-a3cb3d3d1e7a
+adversary_id: f29c8373-c133-44b1-8bd8-427a0a45b15c
+objective: 495a9828-cab1-44dd-a0ca-66e58177d8cc

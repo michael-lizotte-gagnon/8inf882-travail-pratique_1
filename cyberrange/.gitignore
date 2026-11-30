@@ -1,0 +1,5 @@
+.env
+vendor/
+manager/configurations/
+manager/baseline.*.partial/
+manager/baseline.*.backup/
