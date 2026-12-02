@@ -4,5 +4,6 @@ description: This adversary simulates the VCDB incident "01468660-8ea4-11e8-8003
   on the targeted machine
 atomic_ordering:
 - 4edf8411-cd28-4eb2-bbe4-a3cb3d3d1e7a
+- 7b5785ba-13b6-407b-a14b-5369143d203b
 adversary_id: f29c8373-c133-44b1-8bd8-427a0a45b15c
 objective: 495a9828-cab1-44dd-a0ca-66e58177d8cc

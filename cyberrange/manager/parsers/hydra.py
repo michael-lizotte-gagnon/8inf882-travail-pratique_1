@@ -25,9 +25,6 @@ class Parser(BaseParser):
             if not mapper.source or not mapper.edge or not mapper.target:
                 log.warning("Hydra parser requires source, edge, and target fact mappings")
                 continue
-            username = Fact(mapper.source, user)
-            relationships.append(Relationship(source=Fact("target.ssh.host", host),
-                                              edge="has_user", target=username))
-            relationships.append(Relationship(source=username, edge=mapper.edge,
+            relationships.append(Relationship(source=mapper.source, edge=mapper.edge,
                                               target=Fact(mapper.target, password)))
         return relationships

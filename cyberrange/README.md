@@ -80,6 +80,21 @@ This mapping is intended for one target: identical usernames on different
 hosts cannot uniquely associate passwords with hosts. These facts and the
 ability output contain the password; treat operation results as sensitive.
 
+The baseline includes a follow-on **Connect with SSH credentials** ability.
+It passes the related facts to `ssh-connect.sh`, which logs in and runs `id`
+to verify the connection. Import the baseline to install the ability and add
+it to the adversary. Recreate Caldera after changing the Compose mounts.
+The red agent needs `sshpass` and `ssh`; the supplied red image includes both.
+The payload trusts a new host key on first use and retains it in the agent
+user's `~/.ssh/known_hosts`. Use it only within the lab.
+
+Caldera inserts facts into shell commands, so the ability requires printable
+ASCII facts without semicolons, parentheses, or leading/trailing spaces; other
+values are not scheduled.
+Do not configure the planner to ignore the `shell_safe_facts` requirement.
+The password is present in the generated Caldera command and briefly in the
+payload's process arguments; protect operation data and the agent host.
+
 ## Export and import Caldera scenarios
 
 Export the custom scenario data, payloads, and operation settings:

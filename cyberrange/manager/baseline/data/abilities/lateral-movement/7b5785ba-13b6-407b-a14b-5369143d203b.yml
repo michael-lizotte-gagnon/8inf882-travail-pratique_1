@@ -1,0 +1,44 @@
+- tactic: lateral-movement
+  technique_name: 'Remote Services: SSH'
+  technique_id: T1021.004
+  name: Connect with SSH credentials
+  description: Connect to the SSH target using the credentials found by Hydra, then
+    executes the absolutely devastating payload of creating a new file with gibberish
+    in ~/Documents/out.txt.
+  executors:
+  - name: sh
+    platform: linux
+    command: 'SSHPASS=#{host.user.password} sshpass -e ssh -o StrictHostKeyChecking=accept-new
+      -o ConnectTimeout=10 -l #{host.user.name} #{target.ssh.host} ''sh -s'' < ./write-gibberish.sh'
+    code: null
+    language: null
+    build_target: null
+    payloads:
+    - write-gibberish.sh
+    uploads: []
+    timeout: 60
+    parsers: []
+    cleanup: []
+    variations: []
+    additional_info: {}
+  requirements:
+  - module: plugins.stockpile.app.requirements.basic
+    relationship_match:
+    - source: target.ssh.host
+      edge: has_user
+      target: host.user.name
+  - module: plugins.stockpile.app.requirements.basic
+    relationship_match:
+    - source: host.user.name
+      edge: has_password
+      target: host.user.password
+  privilege: ''
+  repeatable: false
+  buckets:
+  - lateral-movement
+  additional_info: {}
+  access: {}
+  singleton: true
+  plugin: ''
+  delete_payload: true
+  id: 7b5785ba-13b6-407b-a14b-5369143d203b

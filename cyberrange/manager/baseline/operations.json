@@ -3,7 +3,7 @@
     "name": "Tp2-Simulation",
     "group": "red",
     "jitter": "2/8",
-    "autonomous": 0,
+    "autonomous": 1,
     "obfuscator": "plain-text",
     "auto_close": false,
     "visibility": 51,
