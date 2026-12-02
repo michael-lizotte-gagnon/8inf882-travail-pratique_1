@@ -10,6 +10,7 @@ services:
       - ./caldera-start.py:/range/caldera-start.py:ro
       - ./manager/payloads:/usr/src/app/data/payloads:ro
       - ./manager/parsers/hydra.py:/usr/src/app/plugins/stockpile/app/parsers/hydra.py:ro
+      - ./manager/requirements/shell_safe_facts.py:/usr/src/app/plugins/stockpile/app/requirements/shell_safe_facts.py:ro
       - caldera-state:/range/state
       - caldera-data:/usr/src/app/data
     networks:

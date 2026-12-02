@@ -1,0 +1,33 @@
+id: 06e5ddd6-5bd5-4b4e-be35-b6e64c6ccd81
+name: test
+facts:
+- trait: target.ssh.host
+  value: linux-target
+  score: 1
+- trait: host.user.name
+  value: lab
+  score: 1
+- trait: host.user.password
+  value: baseball
+  score: 1
+relationships:
+- source:
+    trait: target.ssh.host
+    value: linux-target
+    score: 1
+  edge: has_user
+  target:
+    trait: host.user.name
+    value: lab
+    score: 1
+  score: 1
+- source:
+    trait: host.user.name
+    value: lab
+    score: 1
+  edge: has_password
+  target:
+    trait: host.user.password
+    value: baseball
+    score: 1
+  score: 1

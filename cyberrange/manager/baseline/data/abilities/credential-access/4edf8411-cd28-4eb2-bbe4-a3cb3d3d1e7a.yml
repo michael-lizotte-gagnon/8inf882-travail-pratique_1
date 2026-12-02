@@ -27,12 +27,12 @@
     additional_info: {}
   requirements: []
   privilege: ''
-  repeatable: true
+  repeatable: false
   buckets:
   - credential-access
   additional_info: {}
   access: {}
-  singleton: false
+  singleton: true
   plugin: ''
   delete_payload: true
   id: 4edf8411-cd28-4eb2-bbe4-a3cb3d3d1e7a
